@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+{% block title %}
+  Checkout
+{% endblock title %}
+
+{% block main-content %}
+  <section class="text-center">
+      <div class="product text-center">
+        <img src="{{order.product.image.url}}" alt="{{order.product.title}}" />
+        <div class="description">
+          <h3>{{order.product.title}}</h3>
+          <h5>{{order.total_price}}</h5>
+        </div>
+      </div>
+     <a href="{% url 'create-checkout-session' %}" class="btn btn-success btn-sm">Checkout</a>
+    </section>
+{% endblock main-content %}

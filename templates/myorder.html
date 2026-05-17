@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+{% block title %}
+My orders
+{% endblock title %}
+
+
+
+
+{% block main-content %}
+<div class="container my-5" id='myorders'>
+
+    {% if orders %}
+
+    <div class="col-md-11 shadow rounded-2 p-3 m-auto border border-dark">
+        
+            <h3 class="text-center text-dark my-2 ">All Orders items</h3>
+            
+
+      
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>image</th>
+                    <th>Payment_method</th>
+                    <th>Order status</th>
+                    
+                    <th>Created_at</th>
+
+
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for item in orders %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{item.product.title}}</td>
+                    <td>{{item.total_price}}</td>
+
+
+
+
+                    <td>
+                        <img src="{{item.image.url}}" width="50" alt="">
+                    
+                    </td>
+
+                    <th>{{item.payment_method}}</th>
+                    <th>{{item.order_status}}</th>
+                    <th>{{item.created_at}}</th>
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <h2 class="text-center display-1">Your Orders history is Empty</h2>
+
+
+    {% endif %}
+
+</div>
+
+
+{% endblock main-content %}

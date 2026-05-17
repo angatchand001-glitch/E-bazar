@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    All-Products |E-commerce
+{% endblock title %}
+    
+
+
+{% block main-content %}
+<div class="container my-5" id='all-products'>
+    <div class="col-md-11 shadow rounded-2 p-3 m-auto border border-dark">
+        <div class="d-flex justify-content-between mb-2">
+            <h3 class="text-center text-dark my-0 ">All Products</h3>
+            <a href="{% url 'add-product' %}" class= "btn btn-success btn-sm">Add New</a>
+
+        </div>
+        <table class = "table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                     <th>Name</th>
+                     <th>Created_at</th>
+                     <th>selling_price</th>
+                     <th>discounted_price</th>
+                     <th>stock</th>
+                     <th>trending</th>
+                     <th>image</th>
+                     <th>over_view</th>
+                     
+                      <th>Action</th>
+                    
+
+                </tr>
+            </thead>
+
+
+            <tbody>
+                
+                {% for item in products %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{item.title}}</td>
+                        <td>{{item.created_at}}</td>
+                         <td>{{item.selling_price}}</td>
+                          <td>{{item.discounted_price}}</td>
+                           <td>{{item.stock}}</td>
+                            <td>{{item.trending}}</td>
+                            <td>
+                            <img src="{{item.image.url}}"  width ="50"  alt="">
+                            </td>
+                             <td>{{item.over_view}}</td>
+                        <td>
+                            <a href="{% url 'delete-product' item.id %}" class= "btn btn-danger btn-sm  me-3"
+                            onclick ="return confirm('Are you sure want to delete it?')"><i class="bi bi-trash"></i></a>
+                            <a href="{% url 'update-product' item.id %}" class = "btn btn-success btn-sm "><i class="bi bi-pencil-square"></i></a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                    
+            </tbody>
+
+        </table>
+    </div>
+</div>
+    
+{% endblock main-content %}
+    

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+{% block title %}
+Register User
+{% endblock title %}
+
+
+
+{% block main-content %}
+
+<div class="container my-5" id='register'>
+    <div class="col-md-5 shadow rounded-2 p-3 m-auto border border-dark">
+
+        <h3 class="text-center text-dark my-0 ">Register new user</h3>
+
+        <form action="" method="post">
+            {% csrf_token %}
+            {{form |crispy}}
+
+            <p class ="text-end " >
+                <button type = "button" id = "password" onclick ="passwordToggle()" class = "btn btn-primary btn-sm mt-2">Show</button>
+            </p>
+
+            <p class = "text-center mt-3">
+                <input type="submit" value="Register" class = "btn btn-success ">
+            </p>
+
+            <span>
+                Already have an account?
+                <a href="{% url 'login' %}">Register</a>
+
+            </span>
+        </form>
+    </div>
+</div>
+
+
+{% endblock main-content %}
+
+
+{% block script %}
+    <script>
+        let type = 'pass'
+        const passwordToggle =()=>{
+            if (type =='pass'){
+                document.getElementById('id_password1').setAttribute('type', 'text')
+                document.getElementById('id_password2').setAttribute('type', 'text')
+                document.getElementById('password').innerHTML = 'Hide'
+                type = "text"
+            }
+            else{
+                document.getElementById('id_password1').setAttribute('type', 'password')
+                document.getElementById('id_password2').setAttribute('type', 'password')
+                document.getElementById('password').innerHTML = 'Show'
+                type = "pass"
+
+            }
+
+        }
+    </script>
+
+{% endblock script %}
+    

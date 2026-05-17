@@ -1,0 +1,73 @@
+{% comment %} {% comment %} {% extends 'base.html' %}
+
+
+{% block title %}
+    All-Categries |E-commerce
+{% endblock title %}
+    
+
+
+{% block main-content %}
+<div class="container my-5" id='all-categories'>
+    <div class="col-md-8 shadow rounded-2 p-3 m-auto border border-dark">
+        <div class="d-flex justify-content-between mb-2">
+            <h3 class="text-center text-dark my-0 ">All Categories</h3>
+            <a href="{% url 'add-category' %}" class= "btn btn-success btn-sm">Add New</a>
+
+        </div>
+        <table class = "table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                     <th>Name</th>
+                     <th>Created_at</th>
+                      <th>Action</th>
+                    
+
+                </tr>
+            </thead>
+
+
+            <tbody>
+                
+                {% for item in categories %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{item.title}}</td>
+                        <td>{{item.created_at}}</td>
+                        <td>
+                            <a href="{% url 'delete-category' item.id %}" class= "btn btn-danger btn-sm  me-3"
+                            onclick ="return confirm('Are you sure want to delete it?')"><i class="bi bi-trash"></i></a>
+                            <a href="{% url 'update-category' item.id %}" class = "btn btn-success btn-sm "><i class="bi bi-pencil-square"></i></a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                    
+            </tbody>
+
+        </table>
+    </div>
+</div>
+    
+{% endblock main-content %}
+     {% endcomment %}
+
+
+
+
+
+
+      {% endcomment %}
+
+
+      <div class="container my-5" id="allcategories">
+
+        <div class="col-8-md shadow rounded-4 p-4">
+            <h3>all categories</h3>
+            <table class="table table-bordered table-striped">
+
+            </table>
+
+        </div>
+
+      </div>

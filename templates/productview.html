@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+{% block title %}
+{{item.title}}
+{% endblock title %}
+
+{% block main-content %}
+<div class="container my-5 shadow p-4 rounded-4"></div>
+<div class="d-flex justify-content-evenly ">
+    <div class="col-md-4">
+        <img src="{{item.image.url}}" alt="{{item.title}}" width="100%">
+    </div>
+    <div class="col-md-6">
+        <p>
+            <a href="{% url 'home' %}" class=" px-1 ">Home</a>/
+            <a href="{% url 'products' %}" class="px-1"> Products</a>/
+            <span class="text-muted">{{item.category}}</span>
+        </p>
+
+        <h1>{{item.title}}</h1>
+        <small>{{item.category}}</small>
+
+
+        <h5 class="card-text fw-bold">Price:
+            <span class='text-decoration-line-through small text-muted'>$ {{item.selling_price}}</span>
+            <span class='text-success'>$ {{item.selling_price}}</span>
+        </h5>
+        
+        {% if item.stock < 1 %}
+
+        <button class=" btn btn-danger badge p-2" disabled>Out of stock</button>
+
+        {% else %}
+        <button class = "btn bg-warning-subtle my-2">In Stock</button>
+        <br>
+            <a href="{% url 'addtocart' item.id %}" class="btn btn-warning me-3">Add to Cart</a>
+
+            <a href="#" class = "btn btn-success">Add to wishlist</a>
+        {% endif %}
+            
+    <div class="d-flex align-items-center gap-1 mt-3">
+    <span class="text-warning">
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+    </span>
+
+    <small class="text-muted">5.0 Ratings</small>
+</div>
+
+
+
+
+    </div>
+    
+</div>
+<hr>
+<p class=" fw-bold mb-1">Description:</p>
+    <p class = " text-muted fs-6 fw-semibold">{{item.over_view}}</p>
+    </div>
+{% endblock main-content %}

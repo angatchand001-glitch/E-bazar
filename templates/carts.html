@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+{% block title %}
+Carts
+{% endblock title %}
+
+
+
+
+{% block main-content %}
+<div class="container my-5" id="all-carts">
+
+    {% if carts %}
+
+    <div class="col-md-11 shadow rounded-2 p-3 m-auto border border-dark">
+        <div class="d-flex justify-content-between mb-3">
+            <h3 class="text-center text-dark my-0">All Cart items</h3>
+            <a href="{% url 'products' %}" class="btn btn-secondary">Continue Shopping</a>
+        </div>
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Image</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in carts %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ item.product.title }}</td>
+
+                    <td>
+                        <img src="{{ item.product.image.url }}" 
+                             alt="{{ item.product.title }}" 
+                             width="50">
+                    </td>
+
+                    <td>{{ item.product.selling_price }}</td>
+
+                    <td>
+                        <a href="{% url 'delete-cart' item.id %}" 
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete it?')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+
+                        <a href="{% url 'orderform' item.id item.product.id %}" 
+                           class="btn btn-success btn-sm">
+                            Buy Now
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+        <h2 class="text-center display-1">Your Cart is Empty</h2>
+    {% endif %}
+
+</div>
+
+
+{% endblock main-content %}

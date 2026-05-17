@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand-lg bg-info-subtle px-5 " id="header">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <h1 class='text-primary fw-bold'>E-bazar</h1>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
+            aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarScroll">
+            <ul class="navbar-nav m-auto my-2 my-lg-0  navbar-nav-scroll">
+                <li class="nav-item">
+                    <a class="nav-link active text-dark fw-semibold" aria-current="page" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-semibold" href="{% url 'products' %}">Products</a>
+                </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link text-dark fw-semibold" href="{% url 'carts'%}">Carts</a>
+                </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link text-dark fw-semibold" href="#">About</a>
+                </li>
+
+                  <li class="nav-item text-dark fw-semibold">
+                    <a class="nav-link" href="#">Contact</a>
+                </li>
+
+
+
+            </ul>
+          <div class="auth-button">
+    {% if user.is_authenticated %}
+        <div class="btn-group">
+            <button type="button" class="btn btn-secondary dropdown-toggle btn-sm" data-bs-toggle="dropdown" aria-expanded="false">
+                {{ user.username }}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a href="#" class="dropdown-item">Profile</a></li>
+                <li><a href="{% url 'myorder' %}" class="dropdown-item">My orders</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a href="{% url 'logout' %}" class="dropdown-item">Logout</a></li>
+            </ul>
+        </div>
+    {% else %}
+        <a href="{% url 'register' %}" class="btn btn-danger btn-sm">Register</a>
+        <a href="{% url 'login' %}" class="btn btn-secondary btn-sm">Login</a>
+    {% endif %}
+</div>
+        </div>
+    </div>
+</nav>

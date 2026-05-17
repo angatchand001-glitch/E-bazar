@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+{% load static %}
+{% block title %}
+Add category
+{% endblock title %}
+
+{% block main-content %}
+<!-- start banner -->
+<div class="banner" id="banner">
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+
+                <img src="{% static 'images/b1.jpg' %}" class="d-block w-100" alt="Banner image">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/b2.jpg' %}" class="d-block w-100" alt="Banner image">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/third.jpg' %}" class="d-block w-100" alt="Banner image">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+</div>
+
+<!-- end banner -->
+
+<!-- start trending items -->
+
+<div class="trending my-5 px-5" id="trending">
+    <h2 class="text-success fw-bold px-2 py-3 text-center">Trending Item</h2>
+    <hr>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+        {% for item in trending %}
+        <div class="col">
+            <div class="card">
+                <img src="{{item.image.url}}" class="card-img-top" alt="{{item.title}}">
+                <div class="card-body">
+                    <h5 class="card-title">{{item.title}}</h5>
+                    <p class="card-text fw-bold">Price:
+                        <span class='text-decoration-line-through small text-muted'>$ {{item.selling_price}}</span>
+                        <span class='text-success'>$ {{item.selling_price}}</span>
+                    </p>
+                    <p>
+                        <a href="{% url 'productview' item.id %}" class="btn btn-info btn-sm">View more</a>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+
+
+    </div>
+
+
+
+</div>
+<p class="text-center my-3"><a href="#" class="btn btn-success btn-sm">All Product</a></p>
+
+<!-- end trending items -->
+{% endblock main-content %}

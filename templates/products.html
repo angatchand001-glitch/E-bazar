@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+{% block title %}
+  All Products
+{% endblock title %}
+
+{% block main-content %}
+<div class="products p-5" id="products">
+    
+
+        {% for item in product %}
+        <div class="col">
+            <div class="card">
+                <img src="{{item.image.url}}" class="card-img-top" alt="{{item.title}}">
+                <div class="card-body">
+                    <h5 class="card-title">{{item.title}}</h5>
+                    <p class="card-text fw-bold">Price:
+                        <span class='text-decoration-line-through small text-muted'>$ {{item.selling_price}}</span>
+                        <span class='text-success'>$ {{item.selling_price}}</span>
+                    </p>
+                    <p>
+                        <a href="{% url 'productview' item.id %}" class="btn btn-info btn-sm">View more</a>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+
+
+    </div>
+
+
+</div>
+{% endblock main-content %}
